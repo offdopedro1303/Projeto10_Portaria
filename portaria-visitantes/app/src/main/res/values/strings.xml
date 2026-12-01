@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Portaria TechInova</string>
+    <string name="menu_sair">Sair</string>
+    <string name="tagline">Controle de visitantes da fábrica</string>
+
+    <!-- Login -->
+    <string name="hint_email">E-mail</string>
+    <string name="hint_senha">Senha</string>
+    <string name="btn_entrar">Entrar</string>
+    <string name="btn_criar_conta">Criar conta</string>
+    <string name="login_aviso_perfil">O perfil de acesso (anfitrião ou porteiro) é definido pelo administrador.</string>
+
+    <!-- Splash / roteamento -->
+    <string name="carregando_perfil">Carregando seu perfil…</string>
+    <string name="btn_tentar_novamente">Tentar novamente</string>
+
+    <!-- Anfitrião -->
+    <string name="anf_subtitulo">Agende uma visita e gere o QR Code do visitante.</string>
+    <string name="anf_agendar_titulo">Agendar visita</string>
+    <string name="hint_nome_visitante">Nome do visitante</string>
+    <string name="hint_empresa">Empresa</string>
+    <string name="hint_data">Data</string>
+    <string name="hint_hora">Horário previsto</string>
+    <string name="btn_agendar">Agendar e gerar QR Code</string>
+    <string name="btn_salvando">Salvando…</string>
+    <string name="qr_titulo">QR Code da visita</string>
+    <string name="qr_dica">Mostre ou envie este QR Code ao visitante. Ele vale somente na data agendada.</string>
+    <string name="btn_compartilhar_qr">Compartilhar QR Code</string>
+    <string name="qr_descricao">QR Code da visita</string>
+    <string name="minhas_visitas">Minhas visitas</string>
+    <string name="minhas_visitas_dica">Toque em uma visita para ver o QR Code novamente.</string>
+    <string name="anf_vazio">Você ainda não agendou nenhuma visita.</string>
+
+    <!-- Porteiro -->
+    <string name="port_subtitulo">visitantes na fábrica agora</string>
+    <string name="btn_ler_qr">Ler QR Code do visitante</string>
+    <string name="quem_esta_na_fabrica">Quem está na fábrica agora</string>
+    <string name="port_vazio">Nenhum visitante na fábrica no momento.</string>
+    <string name="btn_registrar_saida">Registrar saída</string>
+    <string name="toque_ver_qr">Toque para ver o QR Code</string>
+</resources>

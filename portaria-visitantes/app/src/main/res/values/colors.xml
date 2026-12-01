@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary">#0D3B66</color>
+    <color name="primary_dark">#082A4A</color>
+    <color name="accent">#F28C28</color>
+    <color name="background">#F4F6F8</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="success">#2E7D32</color>
+    <color name="danger">#C62828</color>
+    <color name="text_primary">#1B2733</color>
+    <color name="text_secondary">#5F6B7A</color>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="white_70">#B3FFFFFF</color>
+
+    <color name="chip_agendada_bg">#FFF1E0</color>
+    <color name="chip_agendada_text">#9A4F00</color>
+    <color name="chip_dentro_bg">#E3F4E5</color>
+    <color name="chip_dentro_text">#1B5E20</color>
+    <color name="chip_finalizada_bg">#E8ECF1</color>
+    <color name="chip_finalizada_text">#4A5563</color>
+</resources>

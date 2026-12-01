@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gcm_defaultSenderId" translatable="false">922227279424</string>
+    <string name="google_api_key" translatable="false">AIzaSyDAKkYwAnhk-Bx_4O7VR6PorYqj66PimSU</string>
+    <string name="google_app_id" translatable="false">1:922227279424:android:c121de1dc1e7ff0c0241a5</string>
+    <string name="google_crash_reporting_api_key" translatable="false">AIzaSyDAKkYwAnhk-Bx_4O7VR6PorYqj66PimSU</string>
+    <string name="google_storage_bucket" translatable="false">techinova-portaria.firebasestorage.app</string>
+    <string name="project_id" translatable="false">techinova-portaria</string>
+</resources>

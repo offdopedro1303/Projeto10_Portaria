@@ -1,0 +1,86 @@
+[
+    {
+        "merged": "com.techinova.portaria.app-debug-42:/drawable_ic_person.xml.flat",
+        "source": "com.techinova.portaria.app-main-44:/drawable/ic_person.xml"
+    },
+    {
+        "merged": "com.techinova.portaria.app-debug-42:/menu_menu_principal.xml.flat",
+        "source": "com.techinova.portaria.app-main-44:/menu/menu_principal.xml"
+    },
+    {
+        "merged": "com.techinova.portaria.app-debug-42:/drawable_ic_group.xml.flat",
+        "source": "com.techinova.portaria.app-main-44:/drawable/ic_group.xml"
+    },
+    {
+        "merged": "com.techinova.portaria.app-debug-42:/drawable_bg_chip_dentro.xml.flat",
+        "source": "com.techinova.portaria.app-main-44:/drawable/bg_chip_dentro.xml"
+    },
+    {
+        "merged": "com.techinova.portaria.app-debug-42:/drawable_ic_qr.xml.flat",
+        "source": "com.techinova.portaria.app-main-44:/drawable/ic_qr.xml"
+    },
+    {
+        "merged": "com.techinova.portaria.app-debug-42:/layout_activity_main.xml.flat",
+        "source": "com.techinova.portaria.app-main-44:/layout/activity_main.xml"
+    },
+    {
+        "merged": "com.techinova.portaria.app-debug-42:/drawable_ic_clock.xml.flat",
+        "source": "com.techinova.portaria.app-main-44:/drawable/ic_clock.xml"
+    },
+    {
+        "merged": "com.techinova.portaria.app-debug-42:/drawable_ic_logout.xml.flat",
+        "source": "com.techinova.portaria.app-main-44:/drawable/ic_logout.xml"
+    },
+    {
+        "merged": "com.techinova.portaria.app-debug-42:/layout_item_visita.xml.flat",
+        "source": "com.techinova.portaria.app-main-44:/layout/item_visita.xml"
+    },
+    {
+        "merged": "com.techinova.portaria.app-debug-42:/drawable_ic_calendar.xml.flat",
+        "source": "com.techinova.portaria.app-main-44:/drawable/ic_calendar.xml"
+    },
+    {
+        "merged": "com.techinova.portaria.app-debug-42:/layout_activity_porteiro.xml.flat",
+        "source": "com.techinova.portaria.app-main-44:/layout/activity_porteiro.xml"
+    },
+    {
+        "merged": "com.techinova.portaria.app-debug-42:/drawable_bg_chip_agendada.xml.flat",
+        "source": "com.techinova.portaria.app-main-44:/drawable/bg_chip_agendada.xml"
+    },
+    {
+        "merged": "com.techinova.portaria.app-debug-42:/drawable_bg_header.xml.flat",
+        "source": "com.techinova.portaria.app-main-44:/drawable/bg_header.xml"
+    },
+    {
+        "merged": "com.techinova.portaria.app-debug-42:/xml_file_paths.xml.flat",
+        "source": "com.techinova.portaria.app-main-44:/xml/file_paths.xml"
+    },
+    {
+        "merged": "com.techinova.portaria.app-debug-42:/drawable_bg_chip_finalizada.xml.flat",
+        "source": "com.techinova.portaria.app-main-44:/drawable/bg_chip_finalizada.xml"
+    },
+    {
+        "merged": "com.techinova.portaria.app-debug-42:/layout_activity_anfitriao.xml.flat",
+        "source": "com.techinova.portaria.app-main-44:/layout/activity_anfitriao.xml"
+    },
+    {
+        "merged": "com.techinova.portaria.app-debug-42:/drawable_ic_share.xml.flat",
+        "source": "com.techinova.portaria.app-main-44:/drawable/ic_share.xml"
+    },
+    {
+        "merged": "com.techinova.portaria.app-debug-42:/drawable_ic_launcher.xml.flat",
+        "source": "com.techinova.portaria.app-main-44:/drawable/ic_launcher.xml"
+    },
+    {
+        "merged": "com.techinova.portaria.app-debug-42:/drawable_ic_business.xml.flat",
+        "source": "com.techinova.portaria.app-main-44:/drawable/ic_business.xml"
+    },
+    {
+        "merged": "com.techinova.portaria.app-debug-42:/drawable_bg_qr.xml.flat",
+        "source": "com.techinova.portaria.app-main-44:/drawable/bg_qr.xml"
+    },
+    {
+        "merged": "com.techinova.portaria.app-debug-42:/layout_activity_login.xml.flat",
+        "source": "com.techinova.portaria.app-main-44:/layout/activity_login.xml"
+    }
+]

@@ -1,0 +1,17 @@
+*.iml
+.gradle/
+/local.properties
+/.idea/
+.DS_Store
+/build/
+/captures/
+.externalNativeBuild/
+.cxx/
+
+# Segredo do Firebase: NUNCA subir (NC8)
+app/google-services.json
+google-services.json
+
+# APK vai na aba Releases, não no código
+*.apk
+*.aab

@@ -1,0 +1,101 @@
+rules_version = '2';
+
+// TechInova — Portaria e Visitantes (Projeto 10)
+//
+// Perfis: usuarios/{uid}.perfil = 'anfitriao' | 'porteiro' (definido SÓ no Console do Firebase).
+// Ciclo da visita: AGENDADA -> DENTRO -> FINALIZADA (nenhuma outra transição é aceita).
+//
+// LIMITAÇÃO DOCUMENTADA (data no servidor): "hoje" é calculado a partir de request.time
+// (relógio do servidor, em UTC) menos 3 horas, ou seja, fuso America/Sao_Paulo (UTC-3).
+// O Brasil não usa horário de verão desde 2019; se isso mudar, ajuste o deslocamento abaixo.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function logado() {
+      return request.auth != null;
+    }
+
+    function perfilDoUsuario() {
+      return get(/databases/$(database)/documents/usuarios/$(request.auth.uid)).data.perfil;
+    }
+
+    function temPerfil(p) {
+      return logado()
+        && exists(/databases/$(database)/documents/usuarios/$(request.auth.uid))
+        && perfilDoUsuario() == p;
+    }
+
+    // Data de hoje (yyyy-MM-dd) no fuso de Brasília, calculada no servidor.
+    function hojeBrasilia() {
+      let t = request.time - duration.value(3, 'h');
+      return string(t.year()) + '-'
+        + (t.month() < 10 ? '0' : '') + string(t.month()) + '-'
+        + (t.day() < 10 ? '0' : '') + string(t.day());
+    }
+
+    // ---------- NC4: perfis ----------
+    // Cada usuário lê apenas o próprio documento. Ninguém escreve pelo app
+    // (o perfil é definido manualmente no Console por quem administra).
+    match /usuarios/{uid} {
+      allow read: if logado() && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    match /visitas/{visitaId} {
+
+      // Porteiro enxerga as visitas (precisa delas para ler QR e listar presentes);
+      // anfitrião enxerga somente as suas.
+      allow get, list: if logado()
+        && (temPerfil('porteiro') || resource.data.anfitriaoUid == request.auth.uid);
+
+      // C1: só anfitrião cria, em seu próprio nome, como AGENDADA, com data >= hoje
+      // e SEM entradaEm/saidaEm (o conjunto de campos é fechado).
+      allow create: if temPerfil('anfitriao')
+        && request.resource.data.keys().hasOnly(
+             ['nomeVisitante', 'empresa', 'anfitriaoUid', 'data', 'horaPrevista', 'status'])
+        && request.resource.data.keys().hasAll(
+             ['nomeVisitante', 'empresa', 'anfitriaoUid', 'data', 'horaPrevista', 'status'])
+        && request.resource.data.anfitriaoUid == request.auth.uid
+        && request.resource.data.status == 'AGENDADA'
+        && request.resource.data.nomeVisitante is string
+        && request.resource.data.nomeVisitante.size() > 0
+        && request.resource.data.nomeVisitante.size() <= 100
+        && request.resource.data.empresa is string
+        && request.resource.data.empresa.size() > 0
+        && request.resource.data.empresa.size() <= 100
+        && request.resource.data.data is string
+        && request.resource.data.data.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && request.resource.data.data >= hojeBrasilia()
+        && request.resource.data.horaPrevista is string
+        && request.resource.data.horaPrevista.matches('^([01][0-9]|2[0-3]):[0-5][0-9]$');
+
+      // C3/C4: ENTRADA — só porteiro, só AGENDADA -> DENTRO, só se a visita é de HOJE
+      // (data conferida no servidor) e só mexendo em status + entradaEm.
+      // entradaEm precisa ser o horário do servidor (FieldValue.serverTimestamp()).
+      // Como o status deixa de ser AGENDADA, o mesmo QR não registra uma segunda entrada.
+      allow update: if temPerfil('porteiro')
+        && resource.data.status == 'AGENDADA'
+        && request.resource.data.status == 'DENTRO'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'entradaEm'])
+        && request.resource.data.diff(resource.data).affectedKeys().hasAll(['status', 'entradaEm'])
+        && request.resource.data.entradaEm == request.time
+        && resource.data.data == hojeBrasilia();
+
+      // C5: SAÍDA — só porteiro, só DENTRO -> FINALIZADA, só status + saidaEm.
+      // (Sem validação de data: quem entrou hoje pode sair depois da meia-noite.)
+      allow update: if temPerfil('porteiro')
+        && resource.data.status == 'DENTRO'
+        && request.resource.data.status == 'FINALIZADA'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'saidaEm'])
+        && request.resource.data.diff(resource.data).affectedKeys().hasAll(['status', 'saidaEm'])
+        && request.resource.data.saidaEm == request.time;
+
+      allow delete: if false;
+    }
+
+    // Todo o resto é negado.
+    match /{outros=**} {
+      allow read, write: if false;
+    }
+  }
+}
